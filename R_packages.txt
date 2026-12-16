@@ -1,0 +1,15 @@
+# R 4.4.2 packages required to reproduce single-cell, survival, and figure workflows
+Seurat
+Matrix
+hdf5r
+Biobase
+data.table
+dplyr
+tidyr
+ggplot2
+ggrepel
+patchwork
+scales
+survival
+survminer
+ComplexHeatmap

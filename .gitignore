@@ -1,0 +1,21 @@
+# Intermediate processed large cohort expression matrices (regenerated from public upstream sources via scripts/01*.py)
+data/processed/
+data/raw/
+
+# OS & editor artifacts
+desktop.ini
+Thumbs.db
+.DS_Store
+*.tmp
+*.bak
+~$*
+
+# Python & R caches
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.Rhistory
+.RData
+.Rproj.user/
+*.log
