@@ -2,6 +2,9 @@
 data/processed/
 data/raw/
 
+# Manuscript submission drafts (kept local, excluded from public code repo)
+submission_package/
+
 # OS & editor artifacts
 desktop.ini
 Thumbs.db

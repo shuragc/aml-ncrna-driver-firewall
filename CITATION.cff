@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software or audit framework, please cite it as below."
 title: "Seven-Layer Multi-Omics Confounding Firewall and Bidirectional Perturbation Audit of ncRNA-to-Driver Regulation in Acute Myeloid Leukemia"
 type: software
-version: "1.0.0"
-date-released: "2026-12-16"
+version: "1.1.0"
+date-released: "2026-12-17"
 license: MIT
 keywords:
   - acute myeloid leukemia
@@ -15,8 +15,17 @@ keywords:
   - HOXA10-AS
   - venetoclax
   - confounding firewall
+  - pan-gene promiscuity index
 authors:
   - family-names: "Guo"
     given-names: "Chao"
-doi: "10.5281/zenodo.25288336"
+    orcid: "https://orcid.org/0000-0003-3729-4594"
+    affiliation: "Department of Hematology, China-Japan Friendship Hospital"
+  - family-names: "Gao"
+    given-names: "Ya-yue"
+    affiliation: "Department of Hematology, China-Japan Friendship Hospital"
+  - family-names: "Li"
+    given-names: "Zhen-ling"
+    affiliation: "Department of Hematology, China-Japan Friendship Hospital"
+doi: "10.5281/zenodo.25328574"
 repository-code: "https://github.com/shuragc/aml-ncrna-driver-firewall"

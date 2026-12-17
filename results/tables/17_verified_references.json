@@ -1,0 +1,912 @@
+{
+  "Papaemmanuil2016_NEJM": {
+    "pmid": "27276561",
+    "doi": "10.1056/NEJMoa1516192",
+    "authors": [
+      "Papaemmanuil E",
+      "Gerstung M",
+      "Bullinger L",
+      "Gaidzik VI",
+      "Paschka P",
+      "Roberts ND"
+    ],
+    "first_author": "Papaemmanuil E",
+    "n_authors": 27,
+    "title": "Genomic Classification and Prognosis in Acute Myeloid Leukemia",
+    "journal": "N Engl J Med",
+    "year": "2016",
+    "volume": "374",
+    "issue": "23",
+    "pages": "2209-2221"
+  },
+  "TCGA2013_LAML": {
+    "pmid": "23634996",
+    "doi": "10.1056/NEJMoa1301689",
+    "authors": [
+      "Cancer Genome Atlas Research Network",
+      "Ley TJ",
+      "Miller C",
+      "Ding L",
+      "Raphael BJ",
+      "Mungall AJ"
+    ],
+    "first_author": "Cancer Genome Atlas Research Network",
+    "n_authors": 101,
+    "title": "Genomic and epigenomic landscapes of adult de novo acute myeloid leukemia",
+    "journal": "N Engl J Med",
+    "year": "2013",
+    "volume": "368",
+    "issue": "22",
+    "pages": "2059-74"
+  },
+  "Tyner2018_BeatAML": {
+    "pmid": "30333627",
+    "doi": "10.1038/s41586-018-0623-z",
+    "authors": [
+      "Tyner JW",
+      "Tognon CE",
+      "Bottomly D",
+      "Wilmot B",
+      "Kurtz SE",
+      "Savage SL"
+    ],
+    "first_author": "Tyner JW",
+    "n_authors": 88,
+    "title": "Functional genomic landscape of acute myeloid leukaemia",
+    "journal": "Nature",
+    "year": "2018",
+    "volume": "562",
+    "issue": "7728",
+    "pages": "526-531"
+  },
+  "Bottomly2022_BeatAML2": {
+    "pmid": "35868306",
+    "doi": "10.1016/j.ccell.2022.07.002",
+    "authors": [
+      "Bottomly D",
+      "Long N",
+      "Schultz AR",
+      "Kurtz SE",
+      "Tognon CE",
+      "Johnson K"
+    ],
+    "first_author": "Bottomly D",
+    "n_authors": 94,
+    "title": "Integrative analysis of drug response and clinical outcome in acute myeloid leukemia",
+    "journal": "Cancer Cell",
+    "year": "2022",
+    "volume": "40",
+    "issue": "8",
+    "pages": "850-864.e9"
+  },
+  "Umeda2024_StJude": {
+    "pmid": "38212634",
+    "doi": "10.1038/s41588-023-01640-3",
+    "authors": [
+      "Umeda M",
+      "Ma J",
+      "Westover T",
+      "Ni Y",
+      "Song G",
+      "Maciaszek JL"
+    ],
+    "first_author": "Umeda M",
+    "n_authors": 23,
+    "title": "A new genomic framework to categorize pediatric acute myeloid leukemia",
+    "journal": "Nat Genet",
+    "year": "2024",
+    "volume": "56",
+    "issue": "2",
+    "pages": "281-293"
+  },
+  "Verhaak2009_GSE6891": {
+    "pmid": "18838472",
+    "doi": "10.3324/haematol.13299",
+    "authors": [
+      "Verhaak RG",
+      "Wouters BJ",
+      "Erpelinck CA",
+      "Abbas S",
+      "Beverloo HB",
+      "Lugthart S"
+    ],
+    "first_author": "Verhaak RG",
+    "n_authors": 9,
+    "title": "Prediction of molecular subtypes in acute myeloid leukemia based on gene expression profiling",
+    "journal": "Haematologica",
+    "year": "2009",
+    "volume": "94",
+    "issue": "1",
+    "pages": "131-4"
+  },
+  "Li2013_GSE37642": {
+    "pmid": "23382473",
+    "doi": "10.1200/JCO.2012.44.3184",
+    "authors": [
+      "Li Z",
+      "Herold T",
+      "He C",
+      "Valk PJ",
+      "Chen P",
+      "Jurinovic V"
+    ],
+    "first_author": "Li Z",
+    "n_authors": 32,
+    "title": "Identification of a 24-gene prognostic signature that improves the European LeukemiaNet risk classification of acute myeloid leukemia: an international collaborative study",
+    "journal": "J Clin Oncol",
+    "year": "2013",
+    "volume": "31",
+    "issue": "9",
+    "pages": "1172-81"
+  },
+  "vanGalen2019_Cell": {
+    "pmid": "30827681",
+    "doi": "10.1016/j.cell.2019.01.031",
+    "authors": [
+      "van Galen P",
+      "Hovestadt V",
+      "Wadsworth Ii MH",
+      "Hughes TK",
+      "Griffin GK",
+      "Battaglia S"
+    ],
+    "first_author": "van Galen P",
+    "n_authors": 19,
+    "title": "Single-Cell RNA-Seq Reveals AML Hierarchies Relevant to Disease Progression and Immunity",
+    "journal": "Cell",
+    "year": "2019",
+    "volume": "176",
+    "issue": "6",
+    "pages": "1265-1281.e24"
+  },
+  "Zeng2022_NatMed": {
+    "pmid": "35618837",
+    "doi": "10.1038/s41591-022-01819-x",
+    "authors": [
+      "Zeng AGX",
+      "Bansal S",
+      "Jin L",
+      "Mitchell A",
+      "Chen WC",
+      "Abbas HA"
+    ],
+    "first_author": "Zeng AGX",
+    "n_authors": 19,
+    "title": "A cellular hierarchy framework for understanding heterogeneity and predicting drug response in acute myeloid leukemia",
+    "journal": "Nat Med",
+    "year": "2022",
+    "volume": "28",
+    "issue": "6",
+    "pages": "1212-1223"
+  },
+  "Zeng2025_BoneMarrowMap": {
+    "pmid": "40294241",
+    "doi": "10.1158/2643-3230.BCD-24-0342",
+    "authors": [
+      "Zeng AGX",
+      "Iacobucci I",
+      "Shah S",
+      "Mitchell A",
+      "Wong G",
+      "Bansal S"
+    ],
+    "first_author": "Zeng AGX",
+    "n_authors": 15,
+    "title": "Single-cell Transcriptional Atlas of Human Hematopoiesis Reveals Genetic and Hierarchy-Based Determinants of Aberrant AML Differentiation",
+    "journal": "Blood Cancer Discov",
+    "year": "2025",
+    "volume": "6",
+    "issue": "4",
+    "pages": "307-324"
+  },
+  "Lasry2023_NatCancer": {
+    "pmid": "36581735",
+    "doi": "10.1038/s43018-022-00480-0",
+    "authors": [
+      "Lasry A",
+      "Nadorp B",
+      "Fornerod M",
+      "Nicolet D",
+      "Wu H",
+      "Walker CJ"
+    ],
+    "first_author": "Lasry A",
+    "n_authors": 22,
+    "title": "An inflammatory state remodels the immune microenvironment and improves risk stratification in acute myeloid leukemia",
+    "journal": "Nat Cancer",
+    "year": "2023",
+    "volume": "4",
+    "issue": "1",
+    "pages": "27-42"
+  },
+  "BeneytoCalabuig2023_CSC": {
+    "pmid": "37098346",
+    "doi": "10.1016/j.stem.2023.04.001",
+    "authors": [
+      "Beneyto-Calabuig S",
+      "Merbach AK",
+      "Kniffka JA",
+      "Antes M",
+      "Szu-Tu C",
+      "Rohde C"
+    ],
+    "first_author": "Beneyto-Calabuig S",
+    "n_authors": 31,
+    "title": "Clonally resolved single-cell multi-omics identifies routes of cellular differentiation in acute myeloid leukemia",
+    "journal": "Cell Stem Cell",
+    "year": "2023",
+    "volume": "30",
+    "issue": "5",
+    "pages": "706-721.e8"
+  },
+  "Mumme2023_NatComm": {
+    "pmid": "37798266",
+    "doi": "10.1038/s41467-023-41994-0",
+    "authors": [
+      "Mumme H",
+      "Thomas BE",
+      "Bhasin SS",
+      "Krishnan U",
+      "Dwivedi B",
+      "Perumalla P"
+    ],
+    "first_author": "Mumme H",
+    "n_authors": 19,
+    "title": "Single-cell analysis reveals altered tumor microenvironments of relapse- and remission-associated pediatric acute myeloid leukemia",
+    "journal": "Nat Commun",
+    "year": "2023",
+    "volume": "14",
+    "issue": "1",
+    "pages": "6209"
+  },
+  "RodriguezMeira2023_NG": {
+    "pmid": "37666991",
+    "doi": "10.1038/s41588-023-01480-1",
+    "authors": [
+      "Rodriguez-Meira A",
+      "Norfo R",
+      "Wen S",
+      "Chédeville AL",
+      "Rahman H",
+      "O'Sullivan J"
+    ],
+    "first_author": "Rodriguez-Meira A",
+    "n_authors": 34,
+    "title": "Single-cell multi-omics identifies chronic inflammation as a driver of TP53-mutant leukemic evolution",
+    "journal": "Nat Genet",
+    "year": "2023",
+    "volume": "55",
+    "issue": "9",
+    "pages": "1531-1541"
+  },
+  "Malani2022_FIMM": {
+    "pmid": "34789538",
+    "doi": "10.1158/2159-8290.CD-21-0410",
+    "authors": [
+      "Malani D",
+      "Kumar A",
+      "Brück O",
+      "Kontro M",
+      "Yadav B",
+      "Hellesøy M"
+    ],
+    "first_author": "Malani D",
+    "n_authors": 27,
+    "title": "Implementing a Functional Precision Medicine Tumor Board for Acute Myeloid Leukemia",
+    "journal": "Cancer Discov",
+    "year": "2022",
+    "volume": "12",
+    "issue": "2",
+    "pages": "388-401"
+  },
+  "DiNardo2020_VIALEA": {
+    "pmid": "32786187",
+    "doi": "10.1056/NEJMoa2012971",
+    "authors": [
+      "DiNardo CD",
+      "Jonas BA",
+      "Pullarkat V",
+      "Thirman MJ",
+      "Garcia JS",
+      "Wei AH"
+    ],
+    "first_author": "DiNardo CD",
+    "n_authors": 30,
+    "title": "Azacitidine and Venetoclax in Previously Untreated Acute Myeloid Leukemia",
+    "journal": "N Engl J Med",
+    "year": "2020",
+    "volume": "383",
+    "issue": "7",
+    "pages": "617-629"
+  },
+  "Pei2020_MonocyticVEN": {
+    "pmid": "31974170",
+    "doi": "10.1158/2159-8290.CD-19-0710",
+    "authors": [
+      "Pei S",
+      "Pollyea DA",
+      "Gustafson A",
+      "Stevens BM",
+      "Minhajuddin M",
+      "Fu R"
+    ],
+    "first_author": "Pei S",
+    "n_authors": 32,
+    "title": "Monocytic Subclones Confer Resistance to Venetoclax-Based Therapy in Patients with Acute Myeloid Leukemia",
+    "journal": "Cancer Discov",
+    "year": "2020",
+    "volume": "10",
+    "issue": "4",
+    "pages": "536-551"
+  },
+  "Nusinow2020_CCLEProt": {
+    "pmid": "31978347",
+    "doi": "10.1016/j.cell.2019.12.023",
+    "authors": [
+      "Nusinow DP",
+      "Szpyt J",
+      "Ghandi M",
+      "Rose CM",
+      "McDonald ER 3rd",
+      "Kalocsay M"
+    ],
+    "first_author": "Nusinow DP",
+    "n_authors": 20,
+    "title": "Quantitative Proteomics of the Cancer Cell Line Encyclopedia",
+    "journal": "Cell",
+    "year": "2020",
+    "volume": "180",
+    "issue": "2",
+    "pages": "387-402.e16"
+  },
+  "Ghandi2019_CCLE": {
+    "pmid": "31068700",
+    "doi": "10.1038/s41586-019-1186-3",
+    "authors": [
+      "Ghandi M",
+      "Huang FW",
+      "Jané-Valbuena J",
+      "Kryukov GV",
+      "Lo CC",
+      "McDonald ER 3rd"
+    ],
+    "first_author": "Ghandi M",
+    "n_authors": 68,
+    "title": "Next-generation characterization of the Cancer Cell Line Encyclopedia",
+    "journal": "Nature",
+    "year": "2019",
+    "volume": "569",
+    "issue": "7757",
+    "pages": "503-508"
+  },
+  "Jayavelu2022_CancerCell": {
+    "pmid": "35245447",
+    "doi": "10.1016/j.ccell.2022.02.006",
+    "authors": [
+      "Jayavelu AK",
+      "Wolf S",
+      "Buettner F",
+      "Alexe G",
+      "Häupl B",
+      "Comoglio F"
+    ],
+    "first_author": "Jayavelu AK",
+    "n_authors": 44,
+    "title": "The proteogenomic subtypes of acute myeloid leukemia",
+    "journal": "Cancer Cell",
+    "year": "2022",
+    "volume": "40",
+    "issue": "3",
+    "pages": "301-317.e12"
+  },
+  "Uckelmann2023_NPM1c": {
+    "pmid": "36455613",
+    "doi": "10.1158/2159-8290.CD-22-0366",
+    "authors": [
+      "Uckelmann HJ",
+      "Haarer EL",
+      "Takeda R",
+      "Wong EM",
+      "Hatton C",
+      "Marinaccio C"
+    ],
+    "first_author": "Uckelmann HJ",
+    "n_authors": 14,
+    "title": "Mutant NPM1 Directly Regulates Oncogenic Transcription in Acute Myeloid Leukemia",
+    "journal": "Cancer Discov",
+    "year": "2023",
+    "volume": "13",
+    "issue": "3",
+    "pages": "746-765"
+  },
+  "Stengel2021_MolCell": {
+    "pmid": "33382982",
+    "doi": "10.1016/j.molcel.2020.12.005",
+    "authors": [
+      "Stengel KR",
+      "Ellis JD",
+      "Spielman CL",
+      "Bomber ML",
+      "Hiebert SW"
+    ],
+    "first_author": "Stengel KR",
+    "n_authors": 5,
+    "title": "Definition of a small core transcriptional circuit regulated by AML1-ETO",
+    "journal": "Mol Cell",
+    "year": "2021",
+    "volume": "81",
+    "issue": "3",
+    "pages": "530-545.e5"
+  },
+  "Krivtsov2019_Menin": {
+    "pmid": "31821784",
+    "doi": "10.1016/j.ccell.2019.11.001",
+    "authors": [
+      "Krivtsov AV",
+      "Evans K",
+      "Gadrey JY",
+      "Eschle BK",
+      "Hatton C",
+      "Uckelmann HJ"
+    ],
+    "first_author": "Krivtsov AV",
+    "n_authors": 28,
+    "title": "A Menin-MLL Inhibitor Induces Specific Chromatin Changes and Eradicates Disease in Models of MLL-Rearranged Leukemia",
+    "journal": "Cancer Cell",
+    "year": "2019",
+    "volume": "36",
+    "issue": "6",
+    "pages": "660-673.e11"
+  },
+  "Luo2019_HOTTIP": {
+    "pmid": "31786140",
+    "doi": "10.1016/j.ccell.2019.10.011",
+    "authors": [
+      "Luo H",
+      "Zhu G",
+      "Xu J",
+      "Lai Q",
+      "Yan B",
+      "Guo Y"
+    ],
+    "first_author": "Luo H",
+    "n_authors": 19,
+    "title": "HOTTIP lncRNA Promotes Hematopoietic Stem Cell Self-Renewal Leading to AML-like Disease in Mice",
+    "journal": "Cancer Cell",
+    "year": "2019",
+    "volume": "36",
+    "issue": "6",
+    "pages": "645-659.e8"
+  },
+  "Garzon2014_PNAS": {
+    "pmid": "25512507",
+    "doi": "10.1073/pnas.1422050112",
+    "authors": [
+      "Garzon R",
+      "Volinia S",
+      "Papaioannou D",
+      "Nicolet D",
+      "Kohlschmidt J",
+      "Yan PS"
+    ],
+    "first_author": "Garzon R",
+    "n_authors": 24,
+    "title": "Expression and prognostic impact of lncRNAs in acute myeloid leukemia",
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": "2014",
+    "volume": "111",
+    "issue": "52",
+    "pages": "18679-84"
+  },
+  "Schwarzer2017_NatComm": {
+    "pmid": "28794406",
+    "doi": "10.1038/s41467-017-00212-4",
+    "authors": [
+      "Schwarzer A",
+      "Emmrich S",
+      "Schmidt F",
+      "Beck D",
+      "Ng M",
+      "Reimer C"
+    ],
+    "first_author": "Schwarzer A",
+    "n_authors": 22,
+    "title": "The non-coding RNA landscape of human hematopoiesis and leukemia",
+    "journal": "Nat Commun",
+    "year": "2017",
+    "volume": "8",
+    "issue": "1",
+    "pages": "218"
+  },
+  "Schubert2018_PROGENy": {
+    "pmid": "29295995",
+    "doi": "10.1038/s41467-017-02391-6",
+    "authors": [
+      "Schubert M",
+      "Klinger B",
+      "Klünemann M",
+      "Sieber A",
+      "Uhlitz F",
+      "Sauer S"
+    ],
+    "first_author": "Schubert M",
+    "n_authors": 9,
+    "title": "Perturbation-response genes reveal signaling footprints in cancer gene expression",
+    "journal": "Nat Commun",
+    "year": "2018",
+    "volume": "9",
+    "issue": "1",
+    "pages": "20"
+  },
+  "Liberzon2015_Hallmark": {
+    "pmid": "26771021",
+    "doi": "10.1016/j.cels.2015.12.004",
+    "authors": [
+      "Liberzon A",
+      "Birger C",
+      "Thorvaldsdóttir H",
+      "Ghandi M",
+      "Mesirov JP",
+      "Tamayo P"
+    ],
+    "first_author": "Liberzon A",
+    "n_authors": 6,
+    "title": "The Molecular Signatures Database (MSigDB) hallmark gene set collection",
+    "journal": "Cell Syst",
+    "year": "2015",
+    "volume": "1",
+    "issue": "6",
+    "pages": "417-425"
+  },
+  "Mattick2023_NRMCB": {
+    "pmid": "36596869",
+    "doi": "10.1038/s41580-022-00566-8",
+    "authors": [
+      "Mattick JS",
+      "Amaral PP",
+      "Carninci P",
+      "Carpenter S",
+      "Chang HY",
+      "Chen LL"
+    ],
+    "first_author": "Mattick JS",
+    "n_authors": 29,
+    "title": "Long non-coding RNAs: definitions, functions, challenges and recommendations",
+    "journal": "Nat Rev Mol Cell Biol",
+    "year": "2023",
+    "volume": "24",
+    "issue": "6",
+    "pages": "430-447"
+  },
+  "Clemson2009_NEAT1": {
+    "pmid": "19217333",
+    "doi": "10.1016/j.molcel.2009.01.026",
+    "authors": [
+      "Clemson CM",
+      "Hutchinson JN",
+      "Sara SA",
+      "Ensminger AW",
+      "Fox AH",
+      "Chess A"
+    ],
+    "first_author": "Clemson CM",
+    "n_authors": 7,
+    "title": "An architectural role for a nuclear noncoding RNA: NEAT1 RNA is essential for the structure of paraspeckles",
+    "journal": "Mol Cell",
+    "year": "2009",
+    "volume": "33",
+    "issue": "6",
+    "pages": "717-26"
+  },
+  "Adriaens2016_NEAT1p53": {
+    "pmid": "27376578",
+    "doi": "10.1038/nm.4135",
+    "authors": [
+      "Adriaens C",
+      "Standaert L",
+      "Barra J",
+      "Latil M",
+      "Verfaillie A",
+      "Kalev P"
+    ],
+    "first_author": "Adriaens C",
+    "n_authors": 21,
+    "title": "p53 induces formation of NEAT1 lncRNA-containing paraspeckles that modulate replication stress response and chemosensitivity",
+    "journal": "Nat Med",
+    "year": "2016",
+    "volume": "22",
+    "issue": "8",
+    "pages": "861-8"
+  },
+  "Meyuhas2015_5TOP": {
+    "pmid": "25234618",
+    "doi": "10.1016/j.bbagrm.2014.08.015",
+    "authors": [
+      "Meyuhas O",
+      "Kahan T"
+    ],
+    "first_author": "Meyuhas O",
+    "n_authors": 2,
+    "title": "The race to decipher the top secrets of TOP mRNAs",
+    "journal": "Biochim Biophys Acta",
+    "year": "2015",
+    "volume": "1849",
+    "issue": "7",
+    "pages": "801-11"
+  },
+  "Brunetti2018_NPM1c": {
+    "pmid": "30205049",
+    "doi": "10.1016/j.ccell.2018.08.005",
+    "authors": [
+      "Brunetti L",
+      "Gundry MC",
+      "Sorcini D",
+      "Guzman AG",
+      "Huang YH",
+      "Ramabadran R"
+    ],
+    "first_author": "Brunetti L",
+    "n_authors": 17,
+    "title": "Mutant NPM1 Maintains the Leukemic State through HOX Expression",
+    "journal": "Cancer Cell",
+    "year": "2018",
+    "volume": "34",
+    "issue": "3",
+    "pages": "499-512.e9"
+  },
+  "Paschka2006_CBF_KIT": {
+    "pmid": "16921041",
+    "doi": "10.1200/JCO.2006.06.9500",
+    "authors": [
+      "Paschka P",
+      "Marcucci G",
+      "Ruppert AS",
+      "Mrózek K",
+      "Chen H",
+      "Kittles RA"
+    ],
+    "first_author": "Paschka P",
+    "n_authors": 14,
+    "title": "Adverse prognostic significance of KIT mutations in adult acute myeloid leukemia with inv(16) and t(8;21): a Cancer and Leukemia Group B Study",
+    "journal": "J Clin Oncol",
+    "year": "2006",
+    "volume": "24",
+    "issue": "24",
+    "pages": "3904-11"
+  },
+  "AML_StateSpace_2025": {
+    "pmid": "41290664",
+    "doi": "10.1038/s41467-025-66546-6",
+    "authors": [
+      "Lilljebjörn H",
+      "Peña-Martínez P",
+      "Thorsson H",
+      "Henningsson R",
+      "Rissler M",
+      "Landberg N"
+    ],
+    "first_author": "Lilljebjörn H",
+    "n_authors": 20,
+    "title": "The AML cellular state space unveils NPM1 immune evasion subtypes with distinct clinical outcomes",
+    "journal": "Nat Commun",
+    "year": "2025",
+    "volume": "16",
+    "issue": "1",
+    "pages": "10592"
+  },
+  "Bamopoulos2020_AMLCG": {
+    "pmid": "32358566",
+    "doi": "10.1038/s41375-020-0839-4",
+    "authors": [
+      "Bamopoulos SA",
+      "Batcha AMN",
+      "Jurinovic V",
+      "Rothenberg-Thurley M",
+      "Janke H",
+      "Ksienzyk B"
+    ],
+    "first_author": "Bamopoulos SA",
+    "n_authors": 24,
+    "title": "Clinical presentation and differential splicing of SRSF2, U2AF1 and SF3B1 mutations in patients with acute myeloid leukemia",
+    "journal": "Leukemia",
+    "year": "2020",
+    "volume": "34",
+    "issue": "10",
+    "pages": "2621-2634"
+  },
+  "Guo2020_LINC00649": {
+    "pmid": "32883226",
+    "doi": "10.1186/s12885-020-07331-0",
+    "authors": [
+      "Guo C",
+      "Gao YY",
+      "Ju QQ",
+      "Zhang CX",
+      "Gong M",
+      "Li ZL"
+    ],
+    "first_author": "Guo C",
+    "n_authors": 6,
+    "title": "LINC00649 underexpression is an adverse prognostic marker in acute myeloid leukemia",
+    "journal": "BMC Cancer",
+    "year": "2020",
+    "volume": "20",
+    "issue": "1",
+    "pages": "841"
+  },
+  "Vanttinen2026_VENHMA": {
+    "pmid": "41531664",
+    "doi": "10.1002/hem3.70282",
+    "authors": [
+      "Vänttinen I",
+      "Saad J",
+      "Ruokoranta T",
+      "Kytölä S",
+      "Qin G",
+      "Tercan B"
+    ],
+    "first_author": "Vänttinen I",
+    "n_authors": 18,
+    "title": "Drivers of clinical resistance to venetoclax and hypomethylating agents in acute myeloid leukemia and strategies for improving efficacy",
+    "journal": "Hemasphere",
+    "year": "2026",
+    "volume": "10",
+    "issue": "1",
+    "pages": "e70282"
+  },
+  "Denzler2014_ceRNA": {
+    "pmid": "24793693",
+    "doi": "10.1016/j.molcel.2014.03.045",
+    "authors": [
+      "Denzler R",
+      "Agarwal V",
+      "Stefano J",
+      "Bartel DP",
+      "Stoffel M"
+    ],
+    "first_author": "Denzler R",
+    "n_authors": 5,
+    "title": "Assessing the ceRNA hypothesis with quantitative measurements of miRNA and target abundance",
+    "journal": "Mol Cell",
+    "year": "2014",
+    "volume": "54",
+    "issue": "5",
+    "pages": "766-76"
+  },
+  "Bosson2014_ceRNA": {
+    "pmid": "25449132",
+    "doi": "10.1016/j.molcel.2014.09.018",
+    "authors": [
+      "Bosson AD",
+      "Zamudio JR",
+      "Sharp PA"
+    ],
+    "first_author": "Bosson AD",
+    "n_authors": 3,
+    "title": "Endogenous miRNA and target concentrations determine susceptibility to potential ceRNA competition",
+    "journal": "Mol Cell",
+    "year": "2014",
+    "volume": "56",
+    "issue": "3",
+    "pages": "347-359"
+  },
+  "Liu2016_ProteomeBuffer": {
+    "pmid": "27104977",
+    "doi": "10.1016/j.cell.2016.03.014",
+    "authors": [
+      "Liu Y",
+      "Beyer A",
+      "Aebersold R"
+    ],
+    "first_author": "Liu Y",
+    "n_authors": 3,
+    "title": "On the Dependency of Cellular Protein Levels on mRNA Abundance",
+    "journal": "Cell",
+    "year": "2016",
+    "volume": "165",
+    "issue": "3",
+    "pages": "535-50"
+  },
+  "Dohner2022_ELN": {
+    "pmid": "35797463",
+    "doi": "10.1182/blood.2022016867",
+    "authors": [
+      "Döhner H",
+      "Wei AH",
+      "Appelbaum FR",
+      "Craddock C",
+      "DiNardo CD",
+      "Dombret H"
+    ],
+    "first_author": "Döhner H",
+    "n_authors": 23,
+    "title": "Diagnosis and management of AML in adults: 2022 recommendations from an international expert panel on behalf of the ELN",
+    "journal": "Blood",
+    "year": "2022",
+    "volume": "140",
+    "issue": "12",
+    "pages": "1345-1377"
+  },
+  "Wang2023_NPM1c": {
+    "pmid": "36455589",
+    "doi": "10.1158/2159-8290.CD-22-0424",
+    "authors": [
+      "Wang XQD",
+      "Fan D",
+      "Han Q",
+      "Liu Y",
+      "Miao H",
+      "Wang X"
+    ],
+    "first_author": "Wang XQD",
+    "n_authors": 17,
+    "title": "Mutant NPM1 Hijacks Transcriptional Hubs to Maintain Pathogenic Gene Programs in Acute Myeloid Leukemia",
+    "journal": "Cancer Discov",
+    "year": "2023",
+    "volume": "13",
+    "issue": "3",
+    "pages": "724-745"
+  },
+  "Kuusanmaki2023_Blood": {
+    "pmid": "36508699",
+    "doi": "10.1182/blood.2021011094",
+    "authors": [
+      "Kuusanmäki H",
+      "Dufva O",
+      "Vähä-Koskela M",
+      "Leppä AM",
+      "Huuhtanen J",
+      "Vänttinen I"
+    ],
+    "first_author": "Kuusanmäki H",
+    "n_authors": 29,
+    "title": "Erythroid/megakaryocytic differentiation confers BCL-XL dependency and venetoclax resistance in acute myeloid leukemia",
+    "journal": "Blood",
+    "year": "2023",
+    "volume": "141",
+    "issue": "13",
+    "pages": "1610-1625"
+  },
+  "Salmena2011_ceRNA": {
+    "pmid": "21802130",
+    "doi": "10.1016/j.cell.2011.07.014",
+    "authors": [
+      "Salmena L",
+      "Poliseno L",
+      "Tay Y",
+      "Kats L",
+      "Pandolfi PP"
+    ],
+    "first_author": "Salmena L",
+    "n_authors": 5,
+    "title": "A ceRNA hypothesis: the Rosetta Stone of a hidden RNA language?",
+    "journal": "Cell",
+    "year": "2011",
+    "volume": "146",
+    "issue": "3",
+    "pages": "353-8"
+  },
+  "AlKershi2019_HOXA10AS": {
+    "pmid": "31867596",
+    "doi": "10.1182/bloodadvances.2019032029",
+    "title": "The stem cell-specific long noncoding RNA HOXA10-AS in the pathogenesis of KMT2A-rearranged leukemia.",
+    "journal": "Blood Adv",
+    "year": "2019",
+    "volume": "3",
+    "issue": "24",
+    "pages": "4252-4263",
+    "authors": [
+      "Al-Kershi S",
+      "Bhayadia R",
+      "Ng M",
+      "Verboon L",
+      "Emmrich S",
+      "Gack L",
+      "Schwarzer A",
+      "Strowig T",
+      "Heckl D",
+      "Klusmann JH"
+    ],
+    "n_authors": 10
+  }
+}

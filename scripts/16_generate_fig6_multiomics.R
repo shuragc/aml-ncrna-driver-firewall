@@ -5,7 +5,7 @@ suppressPackageStartupMessages({
   library(scales)
 })
 
-base_dir <- "d:/onedrive/01-研究/2026-33 ncRNA_mRNA"
+base_dir <- "."
 tab_dir  <- file.path(base_dir, "results/tables")
 fig_dir  <- file.path(base_dir, "results/figures")
 

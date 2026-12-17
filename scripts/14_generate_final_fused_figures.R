@@ -9,7 +9,7 @@ suppressPackageStartupMessages({
   library(scales)
 })
 
-base_dir <- "d:/onedrive/01-研究/2026-33 ncRNA_mRNA"
+base_dir <- "."
 tab_dir  <- file.path(base_dir, "results/tables")
 proc_dir <- file.path(base_dir, "data/processed")
 fig_dir  <- file.path(base_dir, "results/figures")
@@ -371,45 +371,56 @@ p3b <- ggplot(p3b_plot, aes(x = hours, y = log2FC, color = gtype, group = gtype)
   theme_pub(9.5) +
   theme(legend.position = "right", legend.key.size = unit(0.4, "cm"))
 
-# Panel C: Forward Causality - Cis Positive Control (HOTTIP KO/VP160) vs Trans Nulls (NEAT1 ASO, GAS5 siRNA)
+# Panel C: Forward Causality - Cis Positive Control (HOTTIP KO/VP160), Trans Nulls (NEAT1 ASO, GAS5 siRNA), & Primary HSPC HOXA10-AS OE (GSE123694)
+hoxa_oe <- fread(file.path(tab_dir, "21_gse123694_hoxa10as_hspc_oe_benchmark.csv"))
 fwd_rows <- rbindlist(list(
   pert[study == "GSE114981" & contrast == "MOLM13_HOTTIP_KO_vs_WT" & gene %in% c("HOTTIP", "HOXA11", "HOXA13", "NPM1", "CBFB"),
-       .(exp = "HOTTIP KO\n(MOLM13 Cis Pos Ctrl)", gene, log2FC, p = pvalue,
+       .(exp = "HOTTIP KO\n(MOLM13 Cis Ctrl)", gene, log2FC, p = pvalue,
          role = ifelse(gene == "HOTTIP", "Perturbed ncRNA", ifelse(gene %in% c("HOXA11", "HOXA13"), "Cis Target mRNA", "Trans Driver mRNA")))],
   pert[study == "GSE114981" & contrast == "MOLM13_HOTTIP_VP160_vs_WT" & gene %in% c("HOXA11", "HOXA13", "NPM1", "CBFB"),
        .(exp = "HOTTIP-VP160\n(MOLM13 Cis Act.)", gene, log2FC, p = pvalue,
          role = ifelse(gene %in% c("HOXA11", "HOXA13"), "Cis Target mRNA", "Trans Driver mRNA"))],
   pert[study == "GSE309556" & gene %in% c("NEAT1", "NPM1", "MYC", "BCL2", "MCL1", "TP53"),
-       .(exp = "NEAT1 Gapmer ASO\n(70% KD, Trans Test)", gene, log2FC, p = pvalue,
+       .(exp = "NEAT1 Gapmer ASO\n(70% KD, Trans)", gene, log2FC, p = pvalue,
          role = ifelse(gene == "NEAT1", "Perturbed ncRNA", "Trans Driver mRNA"))],
   pert[study == "GSE129624" & gene %in% c("NPM1", "MYC", "TP53", "CBFB"),
-       .(exp = "GAS5 siRNA KD\n(5'-TOP Trans Test)", gene, log2FC, p = padj,
-         role = "Trans Driver mRNA")]
+       .(exp = "GAS5 siRNA KD\n(5'-TOP Trans)", gene, log2FC, p = padj,
+         role = "Trans Driver mRNA")],
+  hoxa_oe[gene %in% c("CBFB", "MYH11", "NPM1", "BIRC3", "RELB", "CCNB2", "SPDL1", "CENPE"),
+          .(exp = "HOXA10-AS OE\n(CD34+ HSPC, GSE123694)", gene, log2FC, p = p_val,
+            role = ifelse(gene %in% c("CBFB", "MYH11", "NPM1"), "Trans Driver mRNA", "NF-kB / Mitotic Program"))]
 ))
-fwd_rows[, exp := factor(exp, levels = c("HOTTIP KO\n(MOLM13 Cis Pos Ctrl)", "HOTTIP-VP160\n(MOLM13 Cis Act.)",
-                                         "NEAT1 Gapmer ASO\n(70% KD, Trans Test)", "GAS5 siRNA KD\n(5'-TOP Trans Test)"))]
+fwd_rows[, exp := factor(exp, levels = c("HOTTIP KO\n(MOLM13 Cis Ctrl)", "HOTTIP-VP160\n(MOLM13 Cis Act.)",
+                                         "NEAT1 Gapmer ASO\n(70% KD, Trans)", "GAS5 siRNA KD\n(5'-TOP Trans)",
+                                         "HOXA10-AS OE\n(CD34+ HSPC, GSE123694)"))]
 fwd_rows[, sig_lbl := ifelse(!is.na(p) & p < 0.01, "**", ifelse(!is.na(p) & p < 0.05, "*", "NS"))]
 
 p3c <- ggplot(fwd_rows, aes(x = gene, y = log2FC, fill = role)) +
   geom_hline(yintercept = 0, color = "#374151", linewidth = 0.5) +
   geom_col(width = 0.68) +
   geom_text(aes(label = sprintf("%+.2f\n(%s)", log2FC, sig_lbl),
-                y = ifelse(log2FC >= 0, log2FC + 0.35, log2FC - 0.38)),
-            size = 2.4, fontface = "bold", lineheight = 0.85) +
+                y = ifelse(log2FC >= 0, log2FC + 0.38, log2FC - 0.42)),
+            size = 2.2, fontface = "bold", lineheight = 0.85) +
   facet_grid(~ exp, scales = "free_x", space = "free_x") +
-  scale_fill_manual(values = c("Perturbed ncRNA" = "#64748B", "Cis Target mRNA" = "#1D4ED8", "Trans Driver mRNA" = "#DC2626"), name = "Gene Role") +
-  scale_y_continuous(limits = c(-3.3, 3.4)) +
+  scale_fill_manual(values = c(
+    "Perturbed ncRNA" = "#64748B",
+    "Cis Target mRNA" = "#1D4ED8",
+    "Trans Driver mRNA" = "#DC2626",
+    "NF-kB / Mitotic Program" = "#0D9488"
+  ), name = "Gene Role") +
+  scale_y_continuous(limits = c(-3.4, 3.5)) +
   labs(
-    title = "C. Forward Causality: Cis HOTTIP Controls HOXA11/13, Whereas NEAT1/GAS5 KD Leaves NPM1 & All Drivers Unchanged",
-    subtitle = "Direct experimental proof: HOTTIP KO/VP160 bidirectionally shifts cis HOXA11 (-1.86/+2.68); NEAT1 (-1.67) & GAS5 KD have zero effect on NPM1",
+    title = "C. Forward Causality (5 Studies): Cis HOTTIP Shifts HOXA11/13; NEAT1/GAS5/HOXA10-AS Leave Drivers Unchanged",
+    subtitle = "Primary CD34+ HSPC HOXA10-AS OE leaves CBFB/MYH11/NPM1 null while inducing BIRC3/RELB & repressing mitotic CCNB2/SPDL1/CENPE",
     x = NULL, y = "log2 Fold-Change (Perturbed / Control)"
   ) +
   theme_pub(9.5) +
-  theme(axis.text.x = element_text(angle = 30, hjust = 1, face = "bold", size = 8.2),
+  theme(axis.text.x = element_text(angle = 32, hjust = 1, face = "bold", size = 7.8),
+        strip.text = element_text(size = 8.0, face = "bold"),
         legend.position = "bottom")
 
-fig3 <- (p3a | p3b) / p3c + plot_layout(heights = c(1.05, 1.0))
-save_both(fig3, "Fig3_Fused_Bidirectional_Causal_Perturbation_Benchmark", 15.2, 10.2)
+fig3 <- (p3a | p3b) / p3c + plot_layout(heights = c(1.05, 1.05))
+save_both(fig3, "Fig3_Fused_Bidirectional_Causal_Perturbation_Benchmark", 15.8, 10.6)
 
 # ==============================================================================
 # FIGURE 4: Route B Deep Dive 1 — NPM1 NEAT1/Nucleolar Axis & VEN-HMA Reversal
@@ -426,8 +437,9 @@ npm_traj <- npm_sc[diff_state %in% st_ord_npm & n_cells >= 20,
 npm_traj[, diff_state := factor(diff_state, levels = st_ord_npm)]
 npm_traj_l <- melt(npm_traj[, .(diff_state, NEAT1, NPM1, GAS5)], id.vars = "diff_state", variable.name = "gene", value.name = "expr")
 
-npm_traj_l[, v_off := ifelse(diff_state == "LMPP" & gene == "NPM1", 1.75,
-                      ifelse(diff_state == "GMP" & gene == "NEAT1", 1.75, -0.85))]
+npm_traj_l[, v_off := ifelse(diff_state == "LMPP" & gene == "NPM1", 1.25,
+                      ifelse(diff_state == "LMPP" & gene == "GAS5", 2.15,
+                      ifelse(diff_state == "GMP" & gene == "NEAT1", 1.75, -0.85)))]
 
 p4a <- ggplot(npm_traj_l, aes(x = diff_state, y = expr, color = gene, group = gene)) +
   geom_line(linewidth = 1.25) +
@@ -519,61 +531,72 @@ p4c <- ggplot(km_fin_df, aes(x = time, y = surv, color = group, fill = group)) +
   theme(legend.position = c(0.24, 0.16),
         legend.background = element_rect(fill = alpha("white", 0.88), color = "#E5E7EB"))
 
-# Panel D: Therapy-Context Reversal & Ironclad Confounder-Adjusted Forest Plot
+# Panel D: Therapy-Context Reversal & Formal Interaction Forest Plot (Pan-AML + BeatAML2 VEN + 16-Model Finland Audit)
 mv_fin <- fread(file.path(tab_dir, "12d_finland_venhma_multivariate_audit.csv"))
 os07d <- fread(file.path(tab_dir, "07d_ncrna_os_meta.csv"))
-os12b <- fread(file.path(tab_dir, "12b_adult_6cohort_meta_os_summary.csv"))
+os20a <- fread(file.path(tab_dir, "20a_pan_aml_neat1_per_cohort_and_meta_os.csv"))
+os20b <- fread(file.path(tab_dir, "20b_pan_aml_neat1_therapy_interaction.csv"))
 
-# Extract Chemo NPM1 RNA-seq 3-cohort & 4-cohort NEAT1 HR
-chemo_3c <- os07d[subtype == "NPM1_mut" & ncRNA == "NEAT1"]
-chemo_4c <- os12b[subtype == "NPM1_mut" & feature == "NEAT1"]
+chemo_3c_npm1 <- os07d[subtype == "NPM1_mut" & ncRNA == "NEAT1"]
+pan_chemo3 <- os20a[analysis == "Meta_PanAML_Chemo_3RNAseq" & feature == "NEAT1_z"]
+pan_hma <- os20a[cohort == "BeatAML2_HMA_Mono" & feature == "NEAT1_z"]
+bm_ven <- os20a[cohort == "BeatAML2_AnyVEN" & feature == "NEAT1_z"]
+int_pan <- os20b[model == "PanAML_3RNAseq_Chemo_vs_FinlandVENHMA" & feature == "NEAT1_z"]
+int_pool <- os20b[model == "PanAML_3RNAseq_Chemo_vs_Pooled2Cohort_VENHMA" & feature == "NEAT1_z"]
 
-pick_mv <- c("M0_Univariate_All", "M1_Adj_RNASeq_Batch", "M5_Full_Tech_Plus_Genomics",
+pick_mv <- c("M0_Univariate_All", "M5_Full_Tech_Plus_Genomics",
              "M6_Full_Tech_Genomics_BCL2_MCL1_Mono_NPM1", "Strat_IDH2_WT_Adj_Batch_TP53",
              "Strat_IDH2_mut_only", "Strat_NPM1_mut_only", "Strat_Treated_Only_FullAdj")
 lbl_mv <- c(
-  "M0_Univariate_All" = "VEN+HMA: Univariate All (n=74)",
-  "M1_Adj_RNASeq_Batch" = "VEN+HMA: +RNASeq Batch (n=74)",
-  "M5_Full_Tech_Plus_Genomics" = "VEN+HMA: +Batch/Sort/IDH2/TP53/NPM1/Cplx",
-  "M6_Full_Tech_Genomics_BCL2_MCL1_Mono_NPM1" = "VEN+HMA: +BCL2/MCL1/Mono/NPM1 mRNA",
-  "Strat_IDH2_WT_Adj_Batch_TP53" = "VEN+HMA: IDH2-WT Only (n=49, Adj)",
-  "Strat_IDH2_mut_only" = "VEN+HMA: IDH2-mut Only (n=25)",
-  "Strat_NPM1_mut_only" = "VEN+HMA: NPM1-mut Only (n=15)",
-  "Strat_Treated_Only_FullAdj" = "VEN+HMA: Treated Only (n=68, Full Adj)"
+  "M0_Univariate_All" = "Finland VEN+HMA: Univariate All (n=74)",
+  "M5_Full_Tech_Plus_Genomics" = "Finland VEN+HMA: +Batch/Sort/IDH2/TP53/NPM1",
+  "M6_Full_Tech_Genomics_BCL2_MCL1_Mono_NPM1" = "Finland VEN+HMA: +BCL2/MCL1/Mono/NPM1 mRNA",
+  "Strat_IDH2_WT_Adj_Batch_TP53" = "Finland VEN+HMA: IDH2-WT Only (n=49, Adj)",
+  "Strat_IDH2_mut_only" = "Finland VEN+HMA: IDH2-mut Only (n=25)",
+  "Strat_NPM1_mut_only" = "Finland VEN+HMA: NPM1-mut Only (n=15)",
+  "Strat_Treated_Only_FullAdj" = "Finland VEN+HMA: Treated Only (n=68, Full Adj)"
 )
 d4_rows <- rbindlist(list(
-  data.table(label = "Chemo-Era: NPM1m 3 RNA-seq Cohorts (n=270)", regime = "Intensive Chemotherapy",
-             hr = chemo_3c$meta_hr[1], lci = chemo_3c$meta_lci[1], uci = chemo_3c$meta_uci[1], p = chemo_3c$meta_p[1]),
-  data.table(label = "Chemo-Era: NPM1m 4 Adult Cohorts (n=409)", regime = "Intensive Chemotherapy",
-             hr = chemo_4c$meta_hr[1], lci = chemo_4c$lci[1], uci = chemo_4c$uci[1], p = chemo_4c$meta_p[1]),
+  data.table(label = "Chemo-Era: NPM1m 3 RNA-seq Cohorts (n=270)", regime = "Chemo / HMA-Mono",
+             hr = chemo_3c_npm1$meta_hr[1], lci = chemo_3c_npm1$meta_lci[1], uci = chemo_3c_npm1$meta_uci[1], p = chemo_3c_npm1$meta_p[1]),
+  data.table(label = "Chemo-Era: Pan-AML 3 RNA-seq (n=933)", regime = "Chemo / HMA-Mono",
+             hr = pan_chemo3$HR[1], lci = pan_chemo3$CI_low[1], uci = pan_chemo3$CI_high[1], p = pan_chemo3$p[1]),
+  data.table(label = "HMA Monotherapy: BeatAML2 No-VEN (n=76)", regime = "Chemo / HMA-Mono",
+             hr = pan_hma$HR[1], lci = pan_hma$CI_low[1], uci = pan_hma$CI_high[1], p = pan_hma$p[1]),
+  data.table(label = "BeatAML2 Real-World VEN Subset (n=23)", regime = "Venetoclax + HMA",
+             hr = bm_ven$HR[1], lci = bm_ven$CI_low[1], uci = bm_ven$CI_high[1], p = bm_ven$p[1]),
   mv_fin[model %in% pick_mv, .(label = lbl_mv[model], regime = "Venetoclax + HMA",
-                               hr = hr_or_or, lci = lci, uci = uci, p = p)]
+                               hr = hr_or_or, lci = lci, uci = uci, p = p)],
+  data.table(label = "Formal Interaction: NEAT1 x VEN+HMA (n=1,007)", regime = "Interaction Term",
+             hr = int_pan$HR_interaction[1], lci = int_pan$CI_low_int[1], uci = int_pan$CI_high_int[1], p = int_pan$p_interaction_lrt[1])
 ))
 d4_rows[, label := factor(label, levels = rev(label))]
 
 p4d <- ggplot(d4_rows, aes(x = hr, y = label, color = regime)) +
   geom_vline(xintercept = 1, linetype = "dashed", color = "#374151", linewidth = 0.6) +
-  geom_hline(yintercept = 8.5, linetype = "dotted", color = "#9CA3AF", linewidth = 0.7) +
+  geom_hline(yintercept = 9.5, linetype = "dotted", color = "#9CA3AF", linewidth = 0.7) +
+  geom_hline(yintercept = 1.5, linetype = "dotted", color = "#9CA3AF", linewidth = 0.7) +
   geom_errorbarh(aes(xmin = lci, xmax = uci), height = 0.25, linewidth = 0.75) +
-  geom_point(size = 3.0) +
-  geom_text(aes(x = 1.62, label = sprintf("HR=%.2f (p=%.1e)", hr, p)), hjust = 0, size = 2.55, fontface = "bold", show.legend = FALSE) +
-  scale_color_manual(values = c("Intensive Chemotherapy" = "#DC2626", "Venetoclax + HMA" = "#0D9488"), name = "Therapy Context") +
-  scale_x_log10(limits = c(0.08, 6.2), breaks = c(0.1, 0.25, 0.5, 1.0, 1.5)) +
+  geom_point(size = 2.9) +
+  geom_text(aes(x = 1.62, label = sprintf("HR=%.2f (p=%.1e)", hr, p)), hjust = 0, size = 2.45, fontface = "bold", show.legend = FALSE) +
+  scale_color_manual(values = c("Chemo / HMA-Mono" = "#DC2626", "Venetoclax + HMA" = "#0D9488", "Interaction Term" = "#1D4ED8"), name = "Therapy Context") +
+  scale_x_log10(limits = c(0.08, 6.5), breaks = c(0.1, 0.25, 0.5, 1.0, 1.5)) +
   labs(
-    title = "D. Therapy-Context Reversal & Confounder Robustness of NEAT1",
-    subtitle = "Adverse under chemotherapy vs strongly protective under VEN+HMA independent of IDH2/TP53/Batch/BCL2",
+    title = "D. Formal NEAT1 x Therapy Reversal & Confounder Audit",
+    subtitle = "Pan-AML NEAT1 x VEN+HMA LRT p=9.8e-7 (Adj p=2.2e-5); HMA-mono null (HR=1.05)",
     x = "OS Hazard Ratio per 1-SD NEAT1 (95% CI, log scale)", y = NULL
   ) +
   theme_pub(9.5) +
-  theme(legend.position = "bottom", axis.text.y = element_text(size = 7.9, face = "bold"))
+  theme(legend.position = "bottom", axis.text.y = element_text(size = 7.6, face = "bold"))
 
-fig4 <- (p4a | p4b) / (p4c | p4d) + plot_layout(heights = c(0.95, 1.15))
-save_both(fig4, "Fig4_Fused_NPM1_NEAT1_Axis_and_VENHMA_Reversal", 15.2, 10.6)
+fig4 <- (p4a | p4b) / (p4c | p4d) + plot_layout(heights = c(0.92, 1.22))
+save_both(fig4, "Fig4_Fused_NPM1_NEAT1_Axis_and_VENHMA_Reversal", 15.6, 11.2)
 
 # ==============================================================================
 # FIGURE 5: Route B Deep Dive 2 — CBF-AML (CBFB-MYH11 HOXA10-AS & t(8;21) SC)
 # ==============================================================================
 # Panel A: 6-Cohort Adult CBF-AML Meta-OS Forest Plot
+os12b <- fread(file.path(tab_dir, "12b_adult_6cohort_meta_os_summary.csv"))
 cbf_os <- os12b[subtype %in% c("CBFB_MYH11", "RUNX1_RUNX1T1") &
                 feature %in% c("HOXA10-AS", "HALLMARK_PI3K_AKT_MTOR_SIGNALING", "FGD5-AS1", "HOXA9", "PROGENy_TGFb", "CBFB", "MYH11",
                                "HOTTIP", "NEAT1", "FTX", "RUNX1T1", "RUNX1", "GAS5")]
@@ -602,7 +625,7 @@ p5a <- ggplot(cbf_os, aes(x = meta_hr, y = lbl, color = sig_grp)) +
   scale_x_log10(limits = c(0.42, 5.2), breaks = c(0.5, 1.0, 1.5, 2.0, 3.0)) +
   labs(
     title = "A. Adult 6-Cohort CBF-AML Meta-OS Forest Plot",
-    subtitle = "HOXA10-AS (HR=1.96, p=2.8e-5, FDR=4.8e-4) drives inv(16) risk; fusion mRNAs null",
+    subtitle = "HOXA10-AS drives inv(16) OS (meta HR=1.96; 4-cohort pooled HR=2.03, p=3.5e-6)",
     x = "OS Hazard Ratio per 1-SD (95% CI, log scale)", y = NULL
   ) +
   theme_pub(9.5) +
